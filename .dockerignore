@@ -1,0 +1,12 @@
+node_modules
+.git
+.env
+.env.*
+!.env.example
+apps/web/dist
+apps/api/dist
+packages/shared/dist
+uploads
+*.log
+coverage
+docs/report/screenshots

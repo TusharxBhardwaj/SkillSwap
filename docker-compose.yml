@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: skillswap-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-skillswap}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-skillswap_dev_password}
+      POSTGRES_DB: ${DB_NAME:-skillswap}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - skillswap_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-skillswap} -d ${DB_NAME:-skillswap}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: skillswap-mailpit
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  skillswap_pgdata:

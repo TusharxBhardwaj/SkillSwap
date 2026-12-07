@@ -1,0 +1,9 @@
+/* TEAM */
+Creator & Maintainer: Tushar Bhardwaj
+Email: bhardwajtusharbworks@gmail.com
+Phone: +91 7305593931
+LinkedIn: https://www.linkedin.com/in/tushar-bhardwaj-55a240318
+
+/* SITE */
+Name: SkillSwap – Peer Learning Redefined
+Stack: React, Vite, TypeScript, Express, PostgreSQL, Socket.IO
